@@ -149,8 +149,11 @@ const configSchema = z.object({
   // AI/ML
   MODEL_NAME: z.string().optional(),
   MODEL_EMBEDDING_NAME: z.string().optional(),
+  MODEL_PROVIDER: z.string().optional(), // openai, ollama, anthropic, groq, google, openrouter, fireworks, deepinfra, vertex
   OLLAMA_BASE_URL: z.string().optional(),
   VERTEX_CREDENTIALS: z.string().optional(),
+  VERTEX_PROJECT: z.string().optional(),
+  VERTEX_LOCATION: z.string().default("global"),
 
   // Rate Limiting
   RATE_LIMIT_TEST_API_KEY_SCRAPE: z.coerce.number().optional(),

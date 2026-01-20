@@ -19,7 +19,21 @@ type Provider =
   | "fireworks"
   | "deepinfra"
   | "vertex";
-const defaultProvider: Provider = config.OLLAMA_BASE_URL ? "ollama" : "openai";
+
+// Determine default provider based on configuration
+function getDefaultProvider(): Provider {
+  if (config.MODEL_PROVIDER) {
+    return config.MODEL_PROVIDER as Provider;
+  }
+  if (config.VERTEX_CREDENTIALS) {
+    return "vertex";
+  }
+  if (config.OLLAMA_BASE_URL) {
+    return "ollama";
+  }
+  return "openai";
+}
+const defaultProvider: Provider = getDefaultProvider();
 
 const providerList: Record<Provider, any> = {
   openai: createOpenAI({
@@ -38,11 +52,10 @@ const providerList: Record<Provider, any> = {
   fireworks, //FIREWORKS_API_KEY
   deepinfra, //DEEPINFRA_API_KEY
   vertex: createVertex({
-    project: "firecrawl",
+    project: config.VERTEX_PROJECT || "firecrawl",
     //https://github.com/vercel/ai/issues/6644 bug
-    baseURL:
-      "https://aiplatform.googleapis.com/v1/projects/firecrawl/locations/global/publishers/google",
-    location: "global",
+    baseURL: `https://aiplatform.googleapis.com/v1/projects/${config.VERTEX_PROJECT || "firecrawl"}/locations/${config.VERTEX_LOCATION || "global"}/publishers/google`,
+    location: config.VERTEX_LOCATION || "global",
     googleAuthOptions: config.VERTEX_CREDENTIALS
       ? {
           credentials: JSON.parse(atob(config.VERTEX_CREDENTIALS)),

@@ -184,7 +184,7 @@ export async function performGenerateLlmsTxt(
 
             const { extract } = await generateCompletions({
               logger,
-              model: getModel("gpt-4o-mini", "openai"),
+              model: getModel("gpt-4o-mini"),
               options: {
                 systemPrompt: "",
                 schema: descriptionSchema,

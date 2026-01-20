@@ -300,10 +300,10 @@ export async function generateCompletions({
   markdown,
   previousWarning,
   isExtractEndpoint,
-  model = getModel("gpt-4o-mini", "openai"),
+  model = getModel("gpt-4o-mini"),
   mode = "object",
   providerOptions,
-  retryModel = getModel("gpt-4.1", "openai"),
+  retryModel = getModel("gpt-4.1"),
   costTrackingOptions,
   metadata,
 }: GenerateCompletionsOptions): Promise<{
@@ -975,8 +975,8 @@ export async function performLLMExtract(
       options: jsonFormat,
       markdown: document.markdown,
       previousWarning: document.warning,
-      model: getModel(modelSelection.modelName, "openai"),
-      retryModel: getModel("gpt-4.1", "openai"),
+      model: getModel(modelSelection.modelName),
+      retryModel: getModel("gpt-4.1"),
       costTrackingOptions: {
         costTracking: meta.costTracking,
         metadata: {
@@ -1174,9 +1174,9 @@ export async function performSummary(
           required: ["summary"],
         };
         const selection = selectModelForSchema(inlineSchema);
-        return getModel(selection.modelName, "openai");
+        return getModel(selection.modelName);
       })(),
-      retryModel: getModel("gpt-4.1", "openai"),
+      retryModel: getModel("gpt-4.1"),
       costTrackingOptions: {
         costTracking: meta.costTracking,
         metadata: {
@@ -1274,8 +1274,8 @@ export async function generateSchemaFromPrompt(
     scrapeId?: string;
   },
 ): Promise<{ extract: any }> {
-  const model = getModel("gpt-4o-mini", "openai");
-  const retryModel = getModel("gpt-4.1", "openai");
+  const model = getModel("gpt-4o-mini");
+  const retryModel = getModel("gpt-4.1");
   const temperatures = [0, 0.1, 0.3]; // Different temperatures to try
   let lastError: Error | null = null;
 
@@ -1352,8 +1352,8 @@ export async function generateCrawlerOptionsFromPrompt(
   costTracking: CostTracking,
   metadata: { teamId: string; crawlId?: string },
 ): Promise<{ extract: any }> {
-  const model = getModel("gpt-4o-mini", "openai");
-  const retryModel = getModel("gpt-4.1", "openai");
+  const model = getModel("gpt-4o-mini");
+  const retryModel = getModel("gpt-4.1");
   const temperatures = [0, 0.1, 0.3];
   let lastError: Error | null = null;
 
